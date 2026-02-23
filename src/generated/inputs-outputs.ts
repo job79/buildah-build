@@ -113,6 +113,12 @@ export enum Inputs {
      */
     PORT = "port",
     /**
+     * Use sudo
+     * Required: false
+     * Default: "false"
+     */
+    SUDO = "sudo",
+    /**
      * The tags of the image to build. For multiple tags, seperate by whitespace. For example, "latest v1".
      * Required: false
      * Default: "latest"

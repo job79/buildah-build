@@ -15,8 +15,10 @@ import {
 
 export async function run(): Promise<void> {
     // get buildah cli
+    const sudo = core.getInput(Inputs.SUDO)
     const buildahPath = await io.which("buildah", true);
-    const cli: BuildahCli = new BuildahCli(buildahPath);
+    const buildahExec = sudo === "true" ? `sudo ${buildahPath}` : buildahPath;
+    const cli: BuildahCli = new BuildahCli(buildahExec);
 
     // print buildah version
     await cli.execute([ "version" ], { group: true });

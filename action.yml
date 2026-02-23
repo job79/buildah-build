@@ -82,6 +82,11 @@ inputs:
       Require HTTPS and verify certificates when accessing the registry. Defaults to true.
     required: false
     default: 'true'
+  sudo:
+    description: |
+      Use sudo
+    required: false
+    default: 'false'
 outputs:
   image:
     description: 'Name of the image built'
